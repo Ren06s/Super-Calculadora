@@ -7,7 +7,7 @@ int main () {
     while (true) {
 
     int MAINMENU = 0;
-    std::cout << LGREEN << "----------------------------------------------------------------------------\nBIENVENIDO A LA SUPER CALCULADORA. Que quieres hacer?\n\n" << RESET <<"Teorema de pitagoras (1)\n" << "Convertir numeros en binario (2)\n" << "Ecuacion de segundo grado (3)\n" << "MODO CALCULADORA BASICA (4)\n" << "Media (5)\n" << LGREEN << "Salir (0)\n" << RESET; 
+    std::cout << LGREEN << "\n----------------------------------------------------------------------------\nBIENVENIDO A LA SUPER CALCULADORA. Que quieres hacer?\n\n" << RESET <<"Teorema de pitagoras (1)\n" << "Convertir numeros en binario (2)\n" << "Ecuacion de segundo grado (3)\n" << "MODO CALCULADORA BASICA (4)\n" << "Media (5)\n" << LGREEN << "Salir (0)\n" << RESET; 
     std::cin >> MAINMENU;
     
     if (MAINMENU == 0) {
@@ -51,9 +51,25 @@ int main () {
     break;
 	}
     case 2 :{
-    std::cout << "Has elegido BINARIOS. Todavia estoy trabajando en ello...\n";
+    int DEC = 0;
+    int bits[8];
+    std::cout << ROSE << "Has elegido BINARIOS.\n" << "Ingrese tu numero en decimal: " << RESET; std::cin >> DEC;
+    if (DEC >=256 || DEC < 0) {
+		std::cout << RED << "ERROR! Limite maximo de 8 bits, y no puede ser negativo." << RESET;
+		break;
+		}
+    for (int i = 7; i >= 0; i--) {
+		bits[i] = DEC % 2;
+		DEC = DEC / 2;
+	}	
+		std::cout << "BINARIO: \n"; 
+		for (int i = 0; i < 8; i++) {
+			std::cout << CYAN <<  bits[i] << RESET;
+			}	
+		}
+    
     break;
-    }
+    
     case 3 :{
 	int ax2 = 0;
 	int bx = 0;
@@ -73,7 +89,7 @@ int main () {
     case 4 :{ 
     std::cout << LBLUE << "*****************************************************************************\n" << "Has elegido MATEMATICAS BASICAS. Que deseas hacer?\n\n" << RESET;
     int BASMenu;
-    std::cout << "Potencias (1)\n" << "Raiz (2)\n" << "Dividir (3)\n" << "Ingrese cualquier otro numero para volver a la SUPER CALCULADORA.\n"; 
+    std::cout << "Potencias (1)\n" << "Raiz (2)\n" << "Dividir (3)\n" << "Par o impar? (4)\n" << "Ingrese cualquier otro numero para volver a la SUPER CALCULADORA.\n"; 
     std::cin >> BASMenu;
 		switch (BASMenu) {
 			case 1 :{
@@ -113,7 +129,17 @@ int main () {
 				
 				break;
 				}
-			
+			case 4: {
+				int NUM = 0;
+				std::cout << LBLUE << "\nPAR O IMPAR?" << "\nIngrese tu numero: " << RESET; std::cin >> NUM;
+				
+				if (NUM%2 == 0) {
+					std::cout << "Tu numero es par!\n";
+					} else {
+						std::cout << CYAN << "Tu numero es impar.\n" << RESET;
+						}
+				break;
+				}
 			}
     break;
 	}
